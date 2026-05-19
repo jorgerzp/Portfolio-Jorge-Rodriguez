@@ -1,0 +1,66 @@
+{
+  "categories": [
+    { "id": "all", "label": "TODOS" },
+    { "id": "frontend", "label": "HTML, CSS, JS" },
+    { "id": "backend", "label": "PHP, SQL" },
+    { "id": "java", "label": "JAVA" },
+    { "id": "react", "label": "REACT" }
+  ],
+  "projects": [
+    {
+      "id": "practica-daw",
+      "category": "frontend",
+      "title": "Práctica DAW · Frontend",
+      "description": "Proyecto desarrollado con HTML, CSS y JavaScript. Diseño responsive, estructura clara y enfoque académico aplicado a un entorno real.",
+      "previewType": "iframe",
+      "previewUrl": "https://jorgerzp.github.io/Practica_DAW_T2/index.html",
+      "githubUrl": "https://github.com/Jorgerzp/Practica_DAW_T2",
+      "demoUrl": "https://jorgerzp.github.io/Practica_DAW_T2/index.html",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "id": "ai-voice",
+      "category": "frontend",
+      "title": "AI Voice · One Page Site",
+      "description": "Sitio web de una sola página que muestra todas las secciones de un producto de manera vertical, con menú responsive, smooth scroll y diseño adaptativo.",
+      "previewType": "iframe",
+      "previewUrl": "https://jorgerzp.github.io/AI_voice/",
+      "githubUrl": "https://github.com/Jorgerzp/AI_voice",
+      "demoUrl": "https://jorgerzp.github.io/AI_voice/",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "id": "reyes-magos",
+      "category": "backend",
+      "title": "Gestión Reyes Magos · PHP & MySQL",
+      "description": "Sistema completo de gestión de base de datos relacional desplegado en servidor real. Desarrollado con PHP nativo y MySQL. Permite la administración dinámica de listados de niños y regalos, conectando el backend con la interfaz de usuario.",
+      "previewType": "image",
+      "previewUrl": "/images/reyes-preview.png",
+      "githubUrl": null,
+      "demoUrl": "http://jorge-proyectos.rf.gd/index.php",
+      "tags": ["PHP", "MySQL"]
+    },
+    {
+      "id": "app-java",
+      "category": "java",
+      "title": "Aplicación Java",
+      "description": "Proyecto Java orientado a objetos. Uso de clases, herencia, colecciones y lógica de negocio.",
+      "previewType": "placeholder",
+      "previewUrl": null,
+      "githubUrl": null,
+      "demoUrl": null,
+      "tags": ["Java", "OOP"]
+    },
+    {
+      "id": "app-react",
+      "category": "react",
+      "title": "Aplicación React",
+      "description": "Proyecto desarrollado con React. Componentes reutilizables, estado, props y estructura moderna.",
+      "previewType": "placeholder",
+      "previewUrl": null,
+      "githubUrl": null,
+      "demoUrl": null,
+      "tags": ["React", "Components"]
+    }
+  ]
+}
