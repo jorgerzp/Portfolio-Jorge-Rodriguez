@@ -4,7 +4,8 @@
     { "id": "frontend", "label": "HTML, CSS, JS" },
     { "id": "backend", "label": "PHP, SQL" },
     { "id": "java", "label": "JAVA" },
-    { "id": "react", "label": "REACT" }
+    { "id": "react", "label": "REACT" },
+    { "id": "fullstack", "label": "REACT + NODE" }
   ],
   "projects": [
     {
@@ -61,6 +62,17 @@
       "githubUrl": null,
       "demoUrl": null,
       "tags": ["React", "Components"]
+    },
+    {
+      "id": "my-br-ain",
+      "category": "fullstack",
+      "title": "My Br-ain · React + Node",
+      "description": "Proyecto fullstack construido con React en el frontend y Node.js en el backend. Despliegue en Vercel con experiencia real de aplicación.",
+      "previewType": "image",
+      "previewUrl": "https://image.thum.io/get/https://my-br-ain.vercel.app",
+      "githubUrl": null,
+      "demoUrl": "https://my-br-ain.vercel.app",
+      "tags": ["React", "Node", "Fullstack"]
     }
   ]
 }

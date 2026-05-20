@@ -13,9 +13,9 @@
 }
 
 html {
-  scroll-behavior: auto;
-  scroll-snap-type: y proximity;
-  overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: none;
+  overscroll-behavior-y: auto;
 }
 
 html.lenis.lenis-smooth {
@@ -24,6 +24,7 @@ html.lenis.lenis-smooth {
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: var(--font-sans);
   background: var(--color-apple-bg);
   color: var(--color-apple-text);
@@ -34,8 +35,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
 .snap-section {
-  scroll-snap-align: start;
+  scroll-snap-align: none;
   scroll-snap-stop: normal;
   scroll-margin-top: 5.75rem;
 }
@@ -64,6 +70,15 @@ body {
   border-radius: 100px;
 }
 
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ─── Apple surfaces ─── */
 .surface {
   background: rgba(28, 28, 30, 0.72);
@@ -87,7 +102,7 @@ body {
 
 /* ─── Typography ─── */
 .headline-hero {
-  font-size: clamp(2.75rem, 7.5vw, 5.25rem);
+  font-size: clamp(1.75rem, 6vw, 5.25rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.08;
@@ -185,6 +200,78 @@ body {
   color: #1d1d1f;
   border: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(255, 255, 255, 0.08);
+}
+
+.memory-background,
+.memory-grain,
+.memory-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.memory-background {
+  background-color: #050302;
+  background-image:
+    linear-gradient(95deg, rgba(0, 0, 0, 0.98) 0%, rgba(12, 7, 5, 0.96) 18%, rgba(67, 39, 24, 0.08) 36%, rgba(16, 10, 7, 0.98) 100%),
+    repeating-linear-gradient(90deg, rgba(235, 207, 170, 0.03) 0 2.1%, transparent 2.1% 6%, rgba(210, 174, 126, 0.05) 6% 8.8%, transparent 8.8% 12%);
+  background-blend-mode: multiply;
+  background-size: 320% 210%, 160% 115%;
+  opacity: 0.55;
+  animation: memoryCascade 52s linear infinite, memoryPulse 24s ease-in-out infinite;
+}
+
+.memory-grain {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0.5px, transparent 0.5px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(24, 14, 9, 0.04));
+  background-size: 1.8px 1.8px, 100% 100%;
+  opacity: 0.14;
+  filter: contrast(1.22) blur(0.18px);
+  animation: grainShift 14s linear infinite;
+  mix-blend-mode: overlay;
+}
+
+.memory-overlay {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+@keyframes memoryCascade {
+  0% {
+    background-position: 0% 0%, 0% 0%;
+  }
+  50% {
+    background-position: 22% 68%, 10% 14%;
+  }
+  100% {
+    background-position: 34% 138%, 20% 24%;
+  }
+}
+
+@keyframes memoryPulse {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  25%,
+  75% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+@keyframes grainShift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate(-10px, 8px) scale(1.02);
+    opacity: 0.22;
+  }
 }
 
 .btn-apple-primary:hover:not(:disabled) {
@@ -317,7 +404,7 @@ body {
 }
 
 .section-padding {
-  @apply px-5 py-28 md:px-10 lg:px-16 md:py-36;
+  @apply px-5 py-24 sm:py-32 md:px-10 lg:px-16 md:py-36;
 }
 
 .section-divider {
@@ -340,4 +427,55 @@ body {
   opacity: 0.035;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Mobile Hero Adjustments ─── */
+@media (max-width: 768px) {
+  #home {
+    padding-top: 96px;
+    padding-bottom: 96px;
+    min-height: auto;
+  }
+
+  #home > :first-child {
+    margin-top: 24px;
+  }
+
+  .headline-hero {
+    font-size: clamp(1.5rem, 5.5vw, 2.5rem);
+  }
+
+  #home > p:nth-of-type(2) {
+    font-size: 1rem;
+    margin-top: 16px;
+  }
+
+  #home > div:last-of-type {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #home {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .headline-hero {
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    line-height: 1.2;
+  }
+
+  #home > p:nth-of-type(2) {
+    font-size: 0.9375rem;
+  }
+
+  #home > div:last-of-type {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #home > div:last-of-type button {
+    width: 100%;
+  }
 }

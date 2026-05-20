@@ -9,17 +9,21 @@
 
 html, body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
 }
 
 /* =========================
     FONDO GENERAL (1ª IMAGEN)
 ========================= */
 .page-bg {
-    width: 100vw;
-    height: 100vh;
-    background: url("../images/imagenfondo.png") center / cover no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px 18px;
+    background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.04), transparent 20%),
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.03), transparent 18%),
+      linear-gradient(180deg, #050405 0%, #0a0a0c 35%, #120f0e 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -31,10 +35,16 @@ html, body {
 ========================= */
 .frame {
     position: relative;
-    width: min(150vh, 200vw);
-    height: min(90vh, 100vw);
-    background: url("../images/imagenfondo.png") center / cover no-repeat;
+    width: min(95vw, 1200px);
+    min-height: 100vh;
+    max-width: 100%;
+    height: auto;
+    padding: 24px 0 32px;
+    background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.05), transparent 16%),
+      radial-gradient(circle at 90% 80%, rgba(201,169,98,0.05), transparent 22%),
+      linear-gradient(180deg, rgba(12,12,14,0.92) 0%, rgba(20,15,15,0.88) 40%, rgba(8,8,10,0.95) 100%);
     overflow: hidden;
+    border-radius: 24px;
 }
 
 /* Overlay MUY suave */
@@ -429,34 +439,194 @@ html, body {
     RESPONSIVE FINAL
 ========================= */
 
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}
+
 @media (max-width: 992px) {
-    .frame { width: 95vw; height: 95vh; }
-    .projects-container { grid-template-columns: 1fr; gap: 20px; }
+    .page-bg {
+        align-items: flex-start;
+        padding: 24px 16px;
+    }
+
+    .frame {
+        width: 95vw;
+        min-height: calc(100vh - 48px);
+        padding: 24px 0 32px;
+    }
+
+    .menu {
+        top: 72px;
+        right: 20px;
+        gap: 16px;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .contact-container,
+    .about-container,
+    .cv-container,
+    .projects-container,
+    .projects-list {
+        width: 92%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
 }
 
 @media (max-width: 768px) {
-    /* Ajuste para que los textos no se junten */
-    .top-text { font-size: 0.6rem; top: 15px; }
-    .top-text.left { left: 15px; max-width: 40%; }
-    .top-text.right { right: 15px; max-width: 40%; text-align: right; }
-    .top-text.center { top: 38px; width: 100%; text-align: center; }
+    .frame {
+        width: 100%;
+        min-height: auto;
+        padding: 20px 0 30px;
+    }
 
-    .menu { top: 75px; right: 50%; transform: translateX(50%); width: 100%; justify-content: center; gap: 12px; }
-    
-    .about-container { width: 85%; top: 115px; font-size: 0.9rem; }
-    
-    .project-card { grid-template-columns: 1fr; padding: 15px; }
-    .projects-list { width: 92%; top: 110px; }
-    
-    .author { bottom: 15px; left: 20px; font-size: 0.65rem; }
+    .top-text {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        text-align: center;
+        padding: 0 12px;
+        margin-bottom: 12px;
+    }
+
+    .top-text.left,
+    .top-text.right,
+    .top-text.center {
+        max-width: 100%;
+    }
+
+    .menu {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: auto;
+        justify-content: center;
+        margin: 0 auto 16px;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        padding: 10px 12px;
+    }
+
+    .about-container,
+    .contact-container,
+    .cv-container,
+    .projects-container,
+    .projects-list {
+        position: static;
+        transform: none;
+        top: auto;
+        left: auto;
+        margin: 0 auto;
+        max-height: none;
+        width: 100%;
+        max-width: 720px;
+    }
+
+    .about-container {
+        padding: 22px 20px;
+        font-size: 0.95rem;
+    }
+
+    .contact-container,
+    .cv-container {
+        padding: 24px 20px;
+    }
+
+    .projects-container .cv-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .project-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .projects-list {
+        top: auto;
+        transform: none;
+    }
+
+    .author {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        margin: 24px auto 0;
+        text-align: center;
+    }
 }
 
 @media (max-width: 480px) {
-    .frame { width: 98vw; height: 92vh; }
-    #bienvenida, .cv-container h1 { font-size: 1.1rem; text-align: center; width: 90%; }
-    .projects-container .cv-button { padding: 15px 25px; font-size: 0.8rem; }
-    .contact-container { width: 90%; }
-    
-    /* En pantallas muy pequeñas bajamos un poco más el centro para que no choque con el menú */
-    .top-text.center { top: 42px; }
+    .page-bg {
+        padding: 16px 12px;
+    }
+
+    .frame {
+        padding: 18px 0 26px;
+        border-radius: 18px;
+    }
+
+    .top-text {
+        font-size: 0.6rem;
+    }
+
+    .menu {
+        gap: 10px;
+    }
+
+    .menu a {
+        padding: 8px 10px;
+        font-size: 0.72rem;
+    }
+
+    .cv-button,
+    .project-links a,
+    .contact-form button {
+        width: 100%;
+    }
+
+    .projects-container .cv-button {
+        padding: 14px 18px;
+        font-size: 0.88rem;
+    }
+
+    .about-container,
+    .contact-container,
+    .cv-container {
+        padding: 18px 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 14px 12px;
+        font-size: 0.95rem;
+    }
+
+    .contact-form textarea {
+        min-height: 160px;
+    }
+
+    .project-links a {
+        margin-bottom: 10px;
+    }
+
+    .project-preview iframe,
+    .backend-preview {
+        min-height: 180px;
+    }
+
+    .author {
+        font-size: 0.7rem;
+    }
 }
