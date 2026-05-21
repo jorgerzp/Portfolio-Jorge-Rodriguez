@@ -15,6 +15,7 @@ function Divider() {
 export default function App() {
   return (
     <>
+      <Navbar />
       <ShaderBackground>
         <Hero />
       </ShaderBackground>

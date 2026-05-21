@@ -33,36 +33,24 @@ export default function About() {
           className="surface rounded-[28px] p-8 md:p-12 space-y-6"
         >
           <motion.p variants={fadeUp} className="text-body">
-            ¡Hola! Soy <span className="text-accent">Jorge Rodríguez</span>, un desarrollador web
-            con base en Sevilla apasionado por el equilibrio entre la lógica funcional y el diseño
-            visual.
+            ¡Hola! Soy Jorge Rodríguez, un desarrollador web radicado en Sevilla apasionado por el equilibrio entre la lógica funcional y el diseño visual.
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-body">
-            Mi camino hacia la programación no fue lineal, y eso es precisamente lo que me hace
-            diferente. Vengo del mundo de la Administración y Finanzas, una etapa que me enseñó la
-            importancia del orden, la estructura de los datos y la eficiencia en los procesos. Tras
-            una experiencia vital de un año trabajando en Australia, donde perfeccioné mi adaptabilidad
-            y mi inglés, decidí volcar toda esa capacidad analítica en mi verdadera vocación: el
-            desarrollo de software.
+            Mi camino hacia la programación no fue lineal, y es precisamente eso lo que me hace diferente. Vengo del mundo de la Administración y las Finanzas, una etapa que me enseñó la importancia del orden, la estructura de datos y la eficiencia de los procesos. Tras un año vital trabajando en Australia, donde perfeccioné mi adaptabilidad e inglés, decidí canalizar toda esa capacidad analítica hacia mi verdadera vocación: el desarrollo de software.
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-body">
-            Actualmente, me especializo en el ecosistema{" "}
-            <span className="text-accent">Frontend</span>, creando interfaces dinámicas y atractivas
-            utilizando React, JavaScript (ES6+), HTML5, CSS3 y Git.
+            Actualmente me especializo en el ecosistema Frontend, creando interfaces dinámicas y atractivas usando React, JavaScript (ES6+), HTML5, CSS3 y Git.
           </motion.p>
 
           <motion.p variants={fadeUp} className="text-body">
-            Aunque mi foco está en la parte visual y la experiencia de usuario, mi formación en el
-            Grado Superior de DAW me ha dado una base técnica completa en Java, PHP, SQL y MySQL.
-            Esta visión 360º me permite entender qué ocurre “bajo el capó” y colaborar mejor con
-            equipos multidisciplinares.
+            Aunque mi enfoque está en lo visual y la experiencia del usuario, mi formación en el Grado Superior de DAW me ha dado una base técnica completa en Java, PHP, SQL y MySQL. Esta visión 360º me permite entender qué sucede "bajo el capó" y colaborar mejor con equipos multidisciplinares.
           </motion.p>
 
           <motion.div variants={fadeUp} className="pt-4">
             <Button variant="primary" onClick={() => scrollToId("contact")}>
-              ¡Hablemos!
+              ¡Conversemos!
             </Button>
           </motion.div>
         </motion.div>

@@ -34,8 +34,8 @@ export default function Contact() {
       <div className="max-w-md mx-auto">
         <SectionHeader
           tag="Contacto"
-          title="Hablemos."
-          subtitle="Cuéntame tu idea y te responderé lo antes posible."
+          title="Trabajemos juntos"
+          subtitle="Comparte tus ideas conmigo."
           align="center"
         />
 
@@ -49,7 +49,7 @@ export default function Contact() {
             <input
               type="text"
               name="name"
-              placeholder="Nombre"
+              placeholder="Tu nombre"
               value={form.name}
               onChange={handleChange}
               required
@@ -58,7 +58,7 @@ export default function Contact() {
             <input
               type="email"
               name="email"
-              placeholder="Correo electrónico"
+              placeholder="Tu email"
               value={form.email}
               onChange={handleChange}
               required
@@ -66,7 +66,7 @@ export default function Contact() {
             />
             <textarea
               name="message"
-              placeholder="Mensaje"
+              placeholder="Tu mensaje"
               value={form.message}
               onChange={handleChange}
               required
@@ -74,7 +74,7 @@ export default function Contact() {
               className="input-apple resize-none"
             />
             <Button variant="primary" type="submit" disabled={sending} className="w-full mt-2">
-              {sending ? "Enviando…" : "Enviar mensaje"}
+              {sending ? "Enviando..." : "Enviar mensaje"}
             </Button>
           </form>
 

@@ -17,7 +17,7 @@ export default function Hero() {
         transition={{ delay: 0.2, duration: 0.6 }}
         className="text-label mb-8"
       >
-        Desarrollador Web · 2026
+        Desarrollador Full Stack
       </motion.p>
 
       <AnimatedLetters
