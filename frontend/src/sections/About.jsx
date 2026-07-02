@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import SectionHeader from "../components/SectionHeader";
 import Button from "../components/Button";
+import TechStack from "../components/TechStack";
 import { useLenisNav } from "../LenisProvider.jsx";
 
 const container = {
@@ -47,6 +48,10 @@ export default function About() {
           <motion.p variants={fadeUp} className="text-body">
             Aunque mi enfoque está en lo visual y la experiencia del usuario, mi formación en el Grado Superior de DAW me ha dado una base técnica completa en Java, PHP, SQL y MySQL. Esta visión 360º me permite entender qué sucede "bajo el capó" y colaborar mejor con equipos multidisciplinares.
           </motion.p>
+
+          <motion.div variants={fadeUp}>
+            <TechStack />
+          </motion.div>
 
           <motion.div variants={fadeUp} className="pt-4">
             <Button variant="primary" onClick={() => scrollToId("contact")}>

@@ -1,17 +1,12 @@
 {
   "categories": [
-    { "id": "all", "label": "TODOS" },
-    { "id": "frontend", "label": "HTML, CSS, JS" },
-    { "id": "backend", "label": "PHP, SQL" },
-    { "id": "java", "label": "JAVA" },
-    { "id": "react", "label": "REACT" },
-    { "id": "fullstack", "label": "REACT + NODE" }
+    { "id": "all", "label": "TODOS" }
   ],
   "projects": [
     {
       "id": "practica-daw",
       "category": "frontend",
-      "title": "Web Bodega Gonzalez",
+      "title": "Práctica DAW · Frontend",
       "description": "Proyecto desarrollado con HTML, CSS y JavaScript. Diseño responsive, estructura clara y enfoque académico aplicado a un entorno real.",
       "previewType": "image",
       "previewUrl": "/images/bodega-gonzalez-preview.png",
@@ -20,21 +15,21 @@
       "tags": ["HTML", "CSS", "JavaScript"]
     },
     {
-      "id": "my-br-ain",
+      "id": "mybrain",
       "category": "fullstack",
-      "title": "My Br-ain · React + Node",
-      "description": "Proyecto fullstack construido con React en el frontend y Node.js en el backend. Despliegue en Vercel con experiencia real de aplicación.",
+      "title": "MyBrain",
+      "description": "Proyecto fullstack con React en el frontend y Node.js en el backend. Desplegado en Vercel con experiencia de aplicación real.",
       "previewType": "image",
       "previewUrl": "/images/mybrain-preview.png",
       "githubUrl": null,
       "demoUrl": "https://my-br-ain.vercel.app",
-      "tags": ["React", "Node", "Fullstack"]
+      "tags": ["React", "Node.js", "Fullstack"]
     },
     {
       "id": "cafeteria",
       "category": "frontend",
-      "title": "Cafetería",
-      "description": "Sitio web de cafetería desarrollado con HTML, CSS y JavaScript. Diseño atractivo y navegación sencilla.",
+      "title": "Aroma Café · Cafetería",
+      "description": "Sitio web de cafetería con diseño elegante, secciones de carta, galería y contacto. HTML, CSS y JavaScript con navegación fluida.",
       "previewType": "image",
       "previewUrl": "/images/cafeteria-preview.png",
       "githubUrl": "https://github.com/Jorgerzp/Cafeteria",

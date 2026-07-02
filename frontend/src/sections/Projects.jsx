@@ -99,7 +99,7 @@ export default function Projects() {
         <SectionHeader
           tag="Proyectos"
           title="Trabajo seleccionado."
-          subtitle="Explora por stack o descubre todo el catálogo en un vistazo."
+          subtitle="Tres proyectos destacados: frontend académico, fullstack y sitio de cafetería."
         />
 
         {loading && (
