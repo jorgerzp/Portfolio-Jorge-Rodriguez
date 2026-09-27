@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
+import RobotSection from "./sections/RobotSection";
 import About from "./sections/About";
 import Projects from "./sections/Projects";
 import CV from "./sections/CV";
@@ -19,6 +20,8 @@ export default function App() {
       <ShaderBackground>
         <Hero />
       </ShaderBackground>
+
+      <RobotSection />
 
       <MemoryBackground>
         <main className="relative z-10">

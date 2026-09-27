@@ -1,51 +1,16 @@
-# Portfolio — Jorge Rodríguez Pérez
+# React + Vite
 
-SPA con **React (Vite)** + **Tailwind** + **Framer Motion** + **Lenis**, y API en **Node/Express** (`backend/`).
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Requisitos
+Currently, two official plugins are available:
 
-- Node.js 20+
-- npm
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Desarrollo
+## React Compiler
 
-```bash
-# API (terminal 1)
-cd backend
-npm install
-npm run dev
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-# Frontend (terminal 2)
-cd frontend
-npm install
-npm run dev
-```
+## Expanding the ESLint configuration
 
-Abre [http://localhost:5173](http://localhost:5173) (el proxy de Vite reenvía `/api` al backend en el puerto 5000).
-
-## Enlace con GitHub
-
-Repositorio: [github.com/jorgerzp/Portfolio-Jorge-Rodriguez](https://github.com/jorgerzp/Portfolio-Jorge-Rodriguez)
-
-Si aún no has inicializado git en esta carpeta:
-
-```powershell
-cd $HOME\Desktop\PORTFOLIO
-git init
-git branch -M main
-git remote add origin https://github.com/jorgerzp/Portfolio-Jorge-Rodriguez.git
-git add .
-git status
-git commit -m "Portfolio React + Express: migración desde HTML estático"
-git push -u origin main
-```
-
-Si el remoto ya tiene commits (p. ej. README creado en GitHub), antes del primer push:
-
-```powershell
-git pull origin main --rebase
-# resuelve conflictos si los hay, luego:
-git push -u origin main
-```
-
-No subas archivos `.env` con credenciales; usa `.env.example` como plantilla.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
