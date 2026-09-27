@@ -1,19 +1,22 @@
-const API_BASE = import.meta.env.VITE_API_URL || "";
+import { projectsData } from "../data/projects.js";
 
 export async function fetchProjects(category = "all") {
-  const query = category !== "all" ? `?category=${category}` : "";
-  const res = await fetch(`${API_BASE}/api/projects${query}`);
-  if (!res.ok) throw new Error("Error al cargar proyectos");
-  return res.json();
+  if (!category || category === "all") {
+    return projectsData;
+  }
+  return {
+    ...projectsData,
+    projects: projectsData.projects.filter((p) => p.category === category),
+  };
 }
 
 export async function sendContact(data) {
-  const res = await fetch(`${API_BASE}/api/contact`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.message || "Error al enviar");
-  return json;
+  // Simulación de envío directo (sin necesidad de servidor backend)
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  console.log("Mensaje de contacto:", data);
+  return {
+    success: true,
+    message: "¡Mensaje recibido! Te responderé lo antes posible.",
+  };
 }
+
