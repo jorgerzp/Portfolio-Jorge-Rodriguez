@@ -4,6 +4,17 @@ export const projectsData = {
   ],
   projects: [
     {
+      id: "quini-perico",
+      category: "fullstack",
+      title: "QUINI-PERICO",
+      description: "Plataforma web de pronósticos deportivos y quinielas con análisis estadístico, sugerencias inteligentes y gestión de jornadas.",
+      previewType: "image",
+      previewUrl: "/images/quini-perico-preview.png",
+      githubUrl: "https://github.com/Jorgerzp",
+      demoUrl: "https://quini-perico.vercel.app/",
+      tags: ["React", "Vite", "Fullstack"]
+    },
+    {
       id: "practica-daw",
       category: "frontend",
       title: "Práctica DAW · Frontend",

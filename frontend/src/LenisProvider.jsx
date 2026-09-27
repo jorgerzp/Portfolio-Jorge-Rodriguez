@@ -10,22 +10,12 @@ export function LenisProvider({ children }) {
   useEffect(() => {
     const instance = new Lenis({
       autoRaf: true,
-      lerp: 0.085,
-      duration: 1.25,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.05,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.0,
       infinite: false,
-      overscroll: false,
-      virtualScroll: ({ deltaX, deltaY }) => {
-        const ax = Math.abs(deltaX);
-        const ay = Math.abs(deltaY);
-        if (ax > ay && ax > 3) return false;
-        return true;
-      },
+      overscroll: true,
     });
 
     setLenis(instance);

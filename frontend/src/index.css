@@ -13,13 +13,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
   scroll-snap-type: none;
   overscroll-behavior-y: auto;
-}
-
-html.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
 }
 
 body {
@@ -29,8 +25,6 @@ body {
   background: var(--color-apple-bg);
   color: var(--color-apple-text);
   overflow-x: hidden;
-  overscroll-behavior-y: none;
-  touch-action: pan-y;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -223,13 +217,11 @@ img, video, iframe {
 
 .memory-grain {
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0.5px, transparent 0.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px),
     linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(24, 14, 9, 0.04));
-  background-size: 1.8px 1.8px, 100% 100%;
-  opacity: 0.14;
-  filter: contrast(1.22) blur(0.18px);
-  animation: grainShift 14s linear infinite;
-  mix-blend-mode: overlay;
+  background-size: 2px 2px, 100% 100%;
+  opacity: 0.08;
+  pointer-events: none;
 }
 
 .memory-overlay {
