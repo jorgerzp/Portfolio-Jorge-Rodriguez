@@ -42,7 +42,7 @@ export default function CV() {
 
           <Button
             variant="primary"
-            href="/cv/CV JorgeRodriguez.pdf"
+            href="/cv/CV_Jorge_Rodriguez.pdf"
             download="CV_Jorge_Rodriguez.pdf"
             target="_blank"
             rel="noreferrer"
