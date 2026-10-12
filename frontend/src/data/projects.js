@@ -1,51 +1,107 @@
 export const projectsData = {
   categories: [
-    { id: "all", label: "TODOS" }
+    { id: "all", label: "TODOS" },
+    { id: "fullstack", label: "FULL STACK" },
+    { id: "frontend", label: "FRONTEND" }
   ],
   projects: [
     {
       id: "quini-perico",
       category: "fullstack",
+      categoryLabel: "Full Stack / Web App",
+      status: "Desplegado en producción",
       title: "QUINI-PERICO",
+      tagline: "Plataforma inteligente de pronósticos deportivos y quinielas",
       description: "Plataforma web de pronósticos deportivos y quinielas con análisis estadístico, sugerencias inteligentes y gestión de jornadas.",
+      purpose: "Diseñada para aficionados al fútbol y peñas que buscan optimizar sus apuestas en LaLiga y la Quiniela. Permite generar combinaciones basadas en datos estadísticos reales y cálculo probabilístico en lugar de recurrir al puro azar, facilitando el control y seguimiento de boletos en cada jornada.",
+      addedFeatures: [
+        "Motor de sugerencias inteligentes con cálculo de probabilidades según rachas y estado de forma de los equipos.",
+        "Panel interactivo de gestión y seguimiento de jornadas con estadísticas detalladas en tiempo real.",
+        "Módulo de análisis comparativo directo entre equipos (balance goleador, local/visitante y enfrentamientos previos).",
+        "Diseño responsive ultrarrápido con animaciones fluidas y despliegue continuo en Vercel."
+      ],
       previewType: "image",
       previewUrl: "/images/quini-perico-preview.png",
       githubUrl: "https://github.com/Jorgerzp",
       demoUrl: "https://quini-perico.vercel.app/",
-      tags: ["React", "Vite", "Fullstack"]
+      stack: ["React", "Vite", "JavaScript ES6+", "Tailwind CSS", "Vercel", "REST API", "Lucide Icons"],
+      tags: ["React", "Vite", "Fullstack", "Tailwind CSS"]
     },
     {
       id: "practica-daw",
       category: "frontend",
-      title: "Práctica DAW · Frontend",
-      description: "Proyecto desarrollado con HTML, CSS y JavaScript. Diseño responsive, estructura clara y enfoque académico aplicado a un entorno real.",
+      categoryLabel: "Frontend / DAW",
+      status: "En línea",
+      title: "Bodega González",
+      tagline: "Sitio web corporativo y catálogo enológico interactivo",
+      description: "Proyecto desarrollado con HTML5, CSS3 y JavaScript moderno con diseño responsive, estructura clara y enfoque profesional aplicado a un entorno real.",
+      purpose: "Sitio web comercial para una bodega vinícola tradicional andaluza. Su propósito es dar a conocer la identidad y tradición de la bodega, presentar su catálogo completo de vinos con ficha descriptiva y facilitar el contacto y reservas de visitas y catas para clientes y distribuidores.",
+      addedFeatures: [
+        "Maquetación semántica estructurada en HTML5 y estilos fluidos con CSS Grid y Flexbox sin dependencias externas.",
+        "Catálogo interactivo de vinos con filtrado dinámico en tiempo real y renderizado en el DOM mediante JavaScript.",
+        "Validación completa de formularios en el cliente con alertas personalizadas para reservas y contacto.",
+        "Optimización de recursos visuales, accesibilidad web (a11y) y transiciones CSS de alta fidelidad."
+      ],
       previewType: "image",
       previewUrl: "/images/bodega-gonzalez-preview.png",
       githubUrl: "https://github.com/Jorgerzp/Practica_DAW_T2",
       demoUrl: "https://jorgerzp.github.io/Practica_DAW_T2/index.html",
-      tags: ["HTML", "CSS", "JavaScript"]
+      stack: ["HTML5 Semántico", "CSS3 Avanzado (Grid & Flexbox)", "JavaScript Moderno (ES6+)", "Responsive Design", "GitHub Pages"],
+      tags: ["HTML5", "CSS3", "JavaScript", "Responsive"]
     },
     {
-      id: "mybrain",
+      id: "opobrain",
       category: "fullstack",
-      title: "MyBrain",
-      description: "Proyecto fullstack con React en el frontend y Node.js en el backend. Desplegado en Vercel con experiencia de aplicación real.",
+      categoryLabel: "Full Stack & Cloud / EdTech + IA",
+      status: "Desplegado en producción",
+      title: "🧠 OpoBrAIn",
+      tagline: "Plataforma Web de Preparación para Oposiciones C1 con IA",
+      description: "Aplicación web educativa de alto rendimiento diseñada para preparar las pruebas del Cuerpo General Administrativo del Estado (C1) con exámenes oficiales e IA.",
+      purpose: "Aplicación web educativa de alto rendimiento diseñada específicamente para ayudar a los opositores a preparar las pruebas del Cuerpo General Administrativo de la Administración del Estado (C1). La plataforma soluciona un problema real: la escasez de herramientas interactivas y gratuitas para practicar con exámenes oficiales estructurados y temarios oficiales actualizados. Permite realizar tests interactivos basados en convocatorias reales y generar cuestionarios dinámicos personalizados por temas, incluyendo un sistema inteligente de revisión de errores fallados.",
+      addedFeatures: [
+        "Tests oficiales interactivos de convocatorias reales y generación de cuestionarios dinámicos con revisión inteligente de preguntas falladas.",
+        "Generación dinámica de preguntas con IA (Llama 3 vía OpenRouter API) adaptadas al temario oficial del Estado a nivel experto.",
+        "Base de datos relacional serverless en PostgreSQL (Neon) con modelado optimizado de usuarios, temas, preguntas e historiales.",
+        "Arquitectura desacoplada en la nube: Frontend en React (Vite) en Vercel CDN y Backend en Node.js & Express en Render.",
+        "Optimización DevOps con UptimeRobot (pings programados cada 14 min) que previene el spin-down en Render y garantiza disponibilidad inmediata 24/7."
+      ],
       previewType: "image",
-      previewUrl: "/images/mybrain-preview.png",
+      previewUrl: "/images/opobrain-preview.png",
       githubUrl: "https://github.com/Jorgerzp",
-      demoUrl: "https://my-br-ain.vercel.app",
-      tags: ["React", "Node.js", "Fullstack"]
+      demoUrl: "https://opo-br-a-in.vercel.app/",
+      stack: [
+        "React (Vite)",
+        "Node.js & Express",
+        "PostgreSQL (Neon)",
+        "OpenRouter (Llama 3)",
+        "Vercel CDN",
+        "Render",
+        "UptimeRobot",
+        "Tailwind CSS"
+      ],
+      tags: ["React", "Node.js", "PostgreSQL", "OpenRouter IA", "Full Stack"]
     },
     {
       id: "cafeteria",
       category: "frontend",
-      title: "Aroma Café · Cafetería",
-      description: "Sitio web de cafetería con diseño elegante, secciones de carta, galería y contacto. HTML, CSS y JavaScript con navegación fluida.",
+      categoryLabel: "Frontend / UI-UX",
+      status: "En línea",
+      title: "Aroma Café",
+      tagline: "Experiencia web inmersiva y carta digital para cafetería de especialidad",
+      description: "Sitio web de cafetería con diseño elegante, secciones de carta digital, galería visual y contacto con navegación ágil y fluida.",
+      purpose: "Diseñado para brindar presencia digital atractiva a una cafetería de especialidad artesanal. Permite a los clientes consultar cómodamente la carta desde su teléfono en las mesas, conocer los métodos de extracción y orígenes del grano, y acceder a datos de ubicación y horarios.",
+      addedFeatures: [
+        "Carta digital categorizada (cafés de especialidad, bebidas frías, brunch y dulces) con diseño visual apetecible.",
+        "Galería de imágenes inmersiva con efectos de iluminación y transiciones elegantes al interactuar.",
+        "Enfoque Mobile-First priorizando la experiencia en dispositivos móviles para clientes presenciales.",
+        "Estructura modular en HTML/CSS/JS nativo para actualizar menús y precios con agilidad."
+      ],
       previewType: "image",
       previewUrl: "/images/cafeteria-preview.png",
       githubUrl: "https://github.com/Jorgerzp/Cafeteria",
       demoUrl: "https://jorgerzp.github.io/Cafeteria/",
-      tags: ["HTML", "CSS", "JavaScript"]
+      stack: ["HTML5", "CSS3 Animaciones", "JavaScript Vanilla", "Mobile-First Design", "UI/UX", "GitHub Pages"],
+      tags: ["HTML5", "CSS3", "JavaScript", "Mobile First"]
     }
   ]
 };

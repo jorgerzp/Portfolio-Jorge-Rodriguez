@@ -32,9 +32,7 @@ const resources = {
       projects: {
         tag: 'Projects',
         title: 'Selected work.',
-        description: 'Explore by stack or discover the entire catalog at a glance.',
-        carouselTitle: 'Project Carousel',
-        carouselDesc: 'Slide between important projects with a card-based visual design, arrow navigation and simple dot control.'
+        description: 'Featured projects with in-depth overview: purpose, added features and tech stack.'
       },
       stack: {
         tag: 'Stack',
@@ -87,9 +85,7 @@ const resources = {
       projects: {
         tag: 'Proyectos',
         title: 'Trabajo seleccionado.',
-        description: 'Explora por stack o descubre todo el catálogo en un vistazo.',
-        carouselTitle: 'Carrusel de proyectos',
-        carouselDesc: 'Desliza entre proyectos importantes con un diseño visual basado en tarjetas, navegación por flechas y un control de puntos sencillo.'
+        description: 'Proyectos destacados: aplicaciones interactivas, propósito, novedades añadidas y stack tecnológico.'
       },
       stack: {
         tag: 'Stack',

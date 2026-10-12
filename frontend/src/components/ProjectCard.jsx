@@ -1,98 +1,185 @@
 import { motion } from "framer-motion";
-import Button from "./Button";
-
-function ProjectPreview({ project }) {
-  if (project.previewType === "iframe" && project.previewUrl) {
-    return (
-      <div className="relative overflow-hidden rounded-[20px] m-3 mb-0 ring-1 ring-white/[0.06]">
-        <iframe
-          src={project.previewUrl}
-          title={project.title}
-          loading="lazy"
-          className="h-52 w-full border-0 pointer-events-none bg-[#1c1c1e]"
-          scrolling="no"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1c1e] via-transparent to-transparent opacity-60 pointer-events-none" />
-      </div>
-    );
-  }
-
-  if (project.previewType === "image" && project.previewUrl) {
-    return (
-      <a
-        href={project.demoUrl || "#"}
-        target="_blank"
-        rel="noreferrer"
-        className="block relative overflow-hidden rounded-[20px] m-3 mb-0 ring-1 ring-white/[0.06] h-52"
-      >
-        <img
-          src={project.previewUrl}
-          alt={project.title}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-      </a>
-    );
-  }
-
-  return (
-    <div className="flex h-52 items-center justify-center m-3 mb-0 rounded-[20px] bg-white/[0.04] ring-1 ring-white/[0.06]">
-      <span className="text-xs font-medium tracking-wide text-[#86868b] uppercase">
-        {project.category}
-      </span>
-    </div>
-  );
-}
+import { ExternalLink, CheckCircle2, Target, Sparkles, Layers } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 export default function ProjectCard({ project, index }) {
+  const isOdd = index % 2 === 1;
+
+  // Clean display URL for browser mockup bar
+  const displayUrl = project.demoUrl
+    ? project.demoUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `${project.id}.app`;
+
   return (
     <motion.article
-      initial={{ opacity: 0, y: 48 }}
+      initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.6, delay: index * 0.06, ease: [0.25, 0.1, 0.25, 1] }}
-      whileHover={{ y: -6 }}
-      className="group card-apple"
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
+      className="surface rounded-[28px] md:rounded-[32px] overflow-hidden border border-white/10 hover:border-white/20 transition-all duration-300 shadow-2xl group"
     >
-      <ProjectPreview project={project} />
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        {/* Visual Preview Side (Browser Window Mockup) */}
+        <div
+          className={`lg:col-span-6 p-5 sm:p-7 lg:p-8 flex flex-col justify-center bg-black/25 border-b lg:border-b-0 ${
+            isOdd
+              ? "lg:order-2 lg:border-l lg:border-white/[0.06]"
+              : "lg:order-1 lg:border-r lg:border-white/[0.06]"
+          }`}
+        >
+          {/* Browser Window Frame */}
+          <div className="rounded-2xl border border-white/15 bg-[#161618] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.55)] group/preview">
+            {/* Browser Top Header */}
+            <div className="flex items-center justify-between px-4 py-3 bg-white/[0.04] border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+              </div>
+              <div className="text-[11px] text-[#86868b] truncate max-w-[160px] sm:max-w-[220px] font-mono px-3 py-0.5 rounded-full bg-black/50 border border-white/5">
+                {displayUrl}
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                {project.status || "En línea"}
+              </span>
+            </div>
 
-      <div className="p-6 md:p-8 pt-4">
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tags?.map((tag) => (
-            <span key={tag} className="tag-pill">
-              {tag}
+            {/* Clickable Image Showcase */}
+            <a
+              href={project.demoUrl || project.githubUrl || "#"}
+              target="_blank"
+              rel="noreferrer"
+              className="block relative aspect-[16/10] overflow-hidden bg-black/60 cursor-pointer group/link"
+              aria-label={`Ver proyecto en vivo ${project.title}`}
+            >
+              <img
+                src={project.previewUrl}
+                alt={project.title}
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+
+              {/* Hover Overlay with Button */}
+              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
+                  <span>Abrir web en vivo</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </a>
+          </div>
+
+          {/* Under-frame Caption */}
+          <div className="mt-3.5 flex items-center justify-between text-xs text-[#86868b] px-1">
+            <span className="text-[#c9a962] font-medium tracking-wide uppercase text-[11px]">
+              {project.categoryLabel || project.category}
             </span>
-          ))}
+            <span className="text-[11px] opacity-75 hidden sm:inline">
+              Click en la captura para interactuar
+            </span>
+          </div>
         </div>
 
-        <h3 className="text-xl font-semibold tracking-tight text-[#f5f5f7] mb-2">
-          {project.title}
-        </h3>
-        <p className="text-[15px] leading-relaxed text-[#a1a1a6] mb-6">{project.description}</p>
+        {/* Project Information Details Side */}
+        <div
+          className={`lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 ${
+            isOdd ? "lg:order-1" : "lg:order-2"
+          }`}
+        >
+          {/* Header Info */}
+          <div>
+            <div className="flex items-center justify-between text-xs uppercase tracking-widest text-[#86868b] mb-2.5">
+              <span className="font-mono text-[11px]">PROYECTO 0{index + 1}</span>
+              <span className="text-[#a1a1a6] text-[11px]">{project.categoryLabel}</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#f5f5f7] tracking-tight mb-2">
+              {project.title}
+            </h3>
+            {project.tagline && (
+              <p className="text-sm font-medium text-[#c9a962]">
+                {project.tagline}
+              </p>
+            )}
+          </div>
 
-        <div className="flex flex-wrap gap-3">
-          {project.githubUrl && (
-            <Button
-              variant="secondary"
-              size="sm"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </Button>
+          {/* Section: ¿Para qué sirve? */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">
+              <Target className="w-4 h-4 text-[#c9a962]" />
+              <span>¿Para qué sirve?</span>
+            </div>
+            <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#d1d1d6]">
+              {project.purpose || project.description}
+            </p>
+          </div>
+
+          {/* Section: ¿Qué se le ha añadido? */}
+          {project.addedFeatures && project.addedFeatures.length > 0 && (
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">
+                <Sparkles className="w-4 h-4 text-[#c9a962]" />
+                <span>¿Qué se le ha añadido?</span>
+              </div>
+              <ul className="grid grid-cols-1 gap-2">
+                {project.addedFeatures.map((feature, fIndex) => (
+                  <li
+                    key={fIndex}
+                    className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#a1a1a6] leading-snug"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#c9a962] shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
-          {project.demoUrl && (
-            <Button
-              variant="primary"
-              size="sm"
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Ver proyecto
-            </Button>
-          )}
+
+          {/* Section: Stack Tecnológico */}
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">
+              <Layers className="w-4 h-4 text-[#c9a962]" />
+              <span>Stack Tecnológico</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {(project.stack || project.tags)?.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white/[0.06] text-[#e5e5ea] border border-white/10 hover:border-[#c9a962]/40 transition-colors"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-apple-primary btn-apple-sm group/btn inline-flex items-center gap-2"
+              >
+                <span>Ver proyecto</span>
+                <ExternalLink className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-apple-secondary btn-apple-sm inline-flex items-center gap-2"
+              >
+                <FaGithub className="w-4 h-4" />
+                <span>Código en GitHub</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </motion.article>
