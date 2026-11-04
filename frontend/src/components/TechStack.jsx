@@ -39,12 +39,12 @@ export default function TechStack() {
       }}
       className="pt-2"
     >
-      <p className="text-label mb-4">Stack tecnológico</p>
+      <p className="text-label mb-4 text-[#c9a962]">Stack tecnológico</p>
       <ul className="flex flex-wrap gap-3">
         {stack.map(({ name, Icon, color }) => (
           <li key={name}>
             <span
-              className="group inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-2 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md px-4 py-2 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.08] hover:shadow-[0_4px_20px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)]"
               title={name}
             >
               <Icon

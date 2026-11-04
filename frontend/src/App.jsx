@@ -21,9 +21,8 @@ export default function App() {
         <Hero />
       </ShaderBackground>
 
-      <RobotSection />
-
       <MemoryBackground>
+        <RobotSection />
         <main className="relative z-10">
           <Divider />
           <About />

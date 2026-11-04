@@ -22,10 +22,42 @@ export const projectsData = {
       ],
       previewType: "image",
       previewUrl: "/images/quini-perico-preview.png",
-      githubUrl: "https://github.com/Jorgerzp",
+      githubUrl: "https://github.com/jorgerzp/Quini-Perico",
       demoUrl: "https://quini-perico.vercel.app/",
       stack: ["React", "Vite", "JavaScript ES6+", "Tailwind CSS", "Vercel", "REST API", "Lucide Icons"],
       tags: ["React", "Vite", "Fullstack", "Tailwind CSS"]
+    },
+    {
+      id: "mybrain",
+      category: "fullstack",
+      categoryLabel: "Full Stack & Cloud / SaaS + IA",
+      status: "Desplegado en producción",
+      title: "🧠 MyBrAIn",
+      tagline: "Tu segundo cerebro: plataforma integral de productividad y gestión diaria con IA",
+      description: "Plataforma web inteligente concebida como un segundo cerebro digital para centralizar finanzas personales, calendario de eventos, alimentación inteligente con IA y listas de compra.",
+      purpose: "Diseñada para resolver la dispersión diaria centralizando en un único panel de control la planificación personal y profesional. Permite el seguimiento en tiempo real de finanzas y gastos mensuales, cuenta atrás de eventos clave, generación automatizada de menús saludables con IA (Groq) y listas de compra inteligentes para optimizar la organización del día a día.",
+      addedFeatures: [
+        "Dashboard unificado en tiempo real con estadísticas de control, seguimiento de eventos y acceso rápido a módulos clave.",
+        "Módulo de alimentación y nutrición inteligente impulsado por IA (Groq) con generación automática de menús y recetas.",
+        "Gestión y control de finanzas personales con análisis mensual de gastos, gráficos comparativos y alertas de presupuesto.",
+        "Calendario interactivo con contador regresivo de días para citas y fechas señaladas.",
+        "Arquitectura desacoplada y escalable: Frontend en React (Vite) con diseño Glassmorphism, Backend en Node.js/Express y persistencia relacional con MySQL (y soporte Docker)."
+      ],
+      previewType: "image",
+      previewUrl: "/images/mybrain-preview.png",
+      githubUrl: "https://github.com/jorgerzp/My-BrAin",
+      demoUrl: "https://my-br-ain.vercel.app/dashboard",
+      stack: [
+        "React (Vite)",
+        "Node.js & Express",
+        "MySQL",
+        "Docker",
+        "Groq AI",
+        "Vercel CDN",
+        "CSS Glassmorphism",
+        "REST API"
+      ],
+      tags: ["React", "Node.js", "MySQL", "Groq AI", "Full Stack"]
     },
     {
       id: "practica-daw",
@@ -67,7 +99,7 @@ export const projectsData = {
       ],
       previewType: "image",
       previewUrl: "/images/opobrain-preview.png",
-      githubUrl: "https://github.com/Jorgerzp",
+      githubUrl: "https://github.com/jorgerzp/OpoBrAIn",
       demoUrl: "https://opo-br-a-in.vercel.app/",
       stack: [
         "React (Vite)",

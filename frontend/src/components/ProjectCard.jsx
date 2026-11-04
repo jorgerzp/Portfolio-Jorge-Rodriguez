@@ -16,19 +16,22 @@ export default function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-      className="surface rounded-[28px] md:rounded-[32px] overflow-hidden border border-white/10 hover:border-white/20 transition-all duration-300 shadow-2xl group"
+      className="surface rounded-[28px] md:rounded-[36px] overflow-hidden border border-white/10 hover:border-white/20 transition-all duration-500 shadow-2xl group relative"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      {/* Dynamic Specular Light Glint inside Glass Card */}
+      <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-gradient-to-br from-[#c9a962]/10 via-[#0a84ff]/05 to-transparent blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch relative z-10">
         {/* Visual Preview Side (Browser Window Mockup) */}
         <div
-          className={`lg:col-span-6 p-5 sm:p-7 lg:p-8 flex flex-col justify-center bg-black/25 border-b lg:border-b-0 ${
+          className={`lg:col-span-6 p-5 sm:p-7 lg:p-8 flex flex-col justify-center bg-black/30 backdrop-blur-sm border-b lg:border-b-0 ${
             isOdd
-              ? "lg:order-2 lg:border-l lg:border-white/[0.06]"
-              : "lg:order-1 lg:border-r lg:border-white/[0.06]"
+              ? "lg:order-2 lg:border-l lg:border-white/[0.08]"
+              : "lg:order-1 lg:border-r lg:border-white/[0.08]"
           }`}
         >
           {/* Browser Window Frame */}
-          <div className="rounded-2xl border border-white/15 bg-[#161618] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.55)] group/preview">
+          <div className="rounded-2xl border border-white/15 bg-black/50 backdrop-blur-md overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)] group/preview">
             {/* Browser Top Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-white/[0.04] border-b border-white/10">
               <div className="flex items-center gap-2">
@@ -36,7 +39,7 @@ export default function ProjectCard({ project, index }) {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
               </div>
-              <div className="text-[11px] text-[#86868b] truncate max-w-[160px] sm:max-w-[220px] font-mono px-3 py-0.5 rounded-full bg-black/50 border border-white/5">
+              <div className="text-[11px] text-[#86868b] truncate max-w-[160px] sm:max-w-[220px] font-mono px-3 py-0.5 rounded-full bg-black/60 border border-white/5">
                 {displayUrl}
               </div>
               <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/25">
@@ -60,10 +63,10 @@ export default function ProjectCard({ project, index }) {
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
               {/* Hover Overlay with Button */}
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+              <div className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[3px]">
                 <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
                   <span>Abrir web en vivo</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -92,7 +95,7 @@ export default function ProjectCard({ project, index }) {
           {/* Header Info */}
           <div>
             <div className="flex items-center justify-between text-xs uppercase tracking-widest text-[#86868b] mb-2.5">
-              <span className="font-mono text-[11px]">PROYECTO 0{index + 1}</span>
+              <span className="font-mono text-[11px] text-[#c9a962]">PROYECTO 0{index + 1}</span>
               <span className="text-[#a1a1a6] text-[11px]">{project.categoryLabel}</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#f5f5f7] tracking-tight mb-2">
@@ -147,7 +150,7 @@ export default function ProjectCard({ project, index }) {
               {(project.stack || project.tags)?.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white/[0.06] text-[#e5e5ea] border border-white/10 hover:border-[#c9a962]/40 transition-colors"
+                  className="px-3 py-1 text-xs font-medium rounded-lg bg-white/[0.04] backdrop-blur-md text-[#e5e5ea] border border-white/10 hover:border-[#c9a962]/50 hover:bg-white/[0.08] transition-all"
                 >
                   {tech}
                 </span>
@@ -162,7 +165,7 @@ export default function ProjectCard({ project, index }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-apple-primary btn-apple-sm group/btn inline-flex items-center gap-2"
+                className="btn-apple-primary btn-apple-sm group/btn inline-flex items-center gap-2 shadow-lg"
               >
                 <span>Ver proyecto</span>
                 <ExternalLink className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />

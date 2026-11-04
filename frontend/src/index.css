@@ -47,7 +47,7 @@ img, video, iframe {
 }
 
 ::selection {
-  background: rgba(10, 132, 255, 0.35);
+  background: rgba(201, 169, 98, 0.35);
   color: #fff;
 }
 
@@ -73,25 +73,39 @@ img, video, iframe {
   display: none;
 }
 
-/* ─── Apple surfaces ─── */
+/* ─── Apple Surfaces & High-Performance Glassmorphism (60 FPS Optimized) ─── */
 .surface {
-  background: rgba(28, 28, 30, 0.72);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(18, 18, 22, 0.6) 45%, rgba(10, 10, 14, 0.78) 100%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.06) inset,
-    0 24px 48px -12px rgba(0, 0, 0, 0.5);
+    0 1px 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 20px 48px -12px rgba(0, 0, 0, 0.7),
+    0 0 30px -10px rgba(0, 0, 0, 0.4);
+  contain: paint;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.surface:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 1px 2px 0 rgba(255, 255, 255, 0.32) inset,
+    0 24px 54px -14px rgba(0, 0, 0, 0.75),
+    0 0 35px -8px rgba(201, 169, 98, 0.14);
 }
 
 .surface-elevated {
-  background: rgba(44, 44, 46, 0.65);
-  backdrop-filter: saturate(200%) blur(24px);
-  -webkit-backdrop-filter: saturate(200%) blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(26, 26, 32, 0.72) 50%, rgba(12, 12, 16, 0.88) 100%);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.08) inset,
-    0 32px 64px -16px rgba(0, 0, 0, 0.6);
+    0 1px 2px 0 rgba(255, 255, 255, 0.28) inset,
+    0 24px 50px -14px rgba(0, 0, 0, 0.75);
 }
 
 /* ─── Typography ─── */
@@ -120,15 +134,15 @@ img, video, iframe {
 .text-label {
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-apple-muted);
+  color: #c9a962;
 }
 
 .text-body {
   font-size: 1.0625rem;
-  line-height: 1.65;
-  color: rgba(245, 245, 247, 0.72);
+  line-height: 1.7;
+  color: rgba(245, 245, 247, 0.75);
 }
 
 .text-accent {
@@ -185,105 +199,41 @@ img, video, iframe {
   transition:
     transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
     background 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .btn-apple-primary {
   background: #f5f5f7;
-  color: #1d1d1f;
-  border: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(255, 255, 255, 0.08);
-}
-
-.memory-background,
-.memory-grain,
-.memory-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.memory-background {
-  background-color: #050302;
-  background-image:
-    linear-gradient(95deg, rgba(0, 0, 0, 0.98) 0%, rgba(12, 7, 5, 0.96) 18%, rgba(67, 39, 24, 0.08) 36%, rgba(16, 10, 7, 0.98) 100%),
-    repeating-linear-gradient(90deg, rgba(235, 207, 170, 0.03) 0 2.1%, transparent 2.1% 6%, rgba(210, 174, 126, 0.05) 6% 8.8%, transparent 8.8% 12%);
-  background-blend-mode: multiply;
-  background-size: 320% 210%, 160% 115%;
-  opacity: 0.55;
-  animation: memoryCascade 52s linear infinite, memoryPulse 24s ease-in-out infinite;
-}
-
-.memory-grain {
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(24, 14, 9, 0.04));
-  background-size: 2px 2px, 100% 100%;
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-.memory-overlay {
-  background: rgba(0, 0, 0, 0.62);
-}
-
-@keyframes memoryCascade {
-  0% {
-    background-position: 0% 0%, 0% 0%;
-  }
-  50% {
-    background-position: 22% 68%, 10% 14%;
-  }
-  100% {
-    background-position: 34% 138%, 20% 24%;
-  }
-}
-
-@keyframes memoryPulse {
-  0%,
-  100% {
-    opacity: 0.62;
-  }
-  25%,
-  75% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 0.68;
-  }
-}
-
-@keyframes grainShift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.16;
-  }
-  50% {
-    transform: translate(-10px, 8px) scale(1.02);
-    opacity: 0.22;
-  }
+  color: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 20px rgba(255, 255, 255, 0.15);
 }
 
 .btn-apple-primary:hover:not(:disabled) {
   background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 28px rgba(255, 255, 255, 0.22);
 }
 
 .btn-apple-secondary {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
   color: #f5f5f7;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 1px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
 .btn-apple-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 2px 0 rgba(255, 255, 255, 0.2) inset, 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .btn-apple-ghost {
   background: transparent;
-  color: #0a84ff;
+  color: #c9a962;
   border: none;
   padding-left: 0.75rem;
   padding-right: 0.75rem;
@@ -294,34 +244,40 @@ img, video, iframe {
   font-size: 0.8125rem !important;
 }
 
-/* ─── Inputs (Apple dark) ─── */
+/* ─── Inputs (Dark Glassmorphism) ─── */
 .input-apple {
   width: 100%;
-  padding: 0.875rem 1rem;
-  font-size: 1rem;
+  padding: 0.875rem 1.125rem;
+  font-size: 0.95rem;
   font-family: inherit;
   color: #f5f5f7;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: 14px;
   outline: none;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) inset;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
 .input-apple::placeholder {
-  color: #6e6e73;
+  color: #86868b;
 }
 
 .input-apple:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .input-apple:focus {
-  border-color: rgba(10, 132, 255, 0.6);
-  box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.15);
+  border-color: rgba(201, 169, 98, 0.6);
+  box-shadow:
+    0 0 0 3px rgba(201, 169, 98, 0.18),
+    0 1px 2px 0 rgba(0, 0, 0, 0.4) inset;
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -329,23 +285,25 @@ img, video, iframe {
 .segment-track {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  backdrop-filter: blur(20px);
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.15);
 }
 
 .segment-btn {
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.1rem;
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #86868b;
   background: transparent;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
   white-space: nowrap;
@@ -356,21 +314,23 @@ img, video, iframe {
 }
 
 .segment-btn-active {
-  color: #1d1d1f;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  color: #121214;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
 /* ─── Cards ─── */
 .card-apple {
   border-radius: 28px;
   overflow: hidden;
-  background: rgba(28, 28, 30, 0.6);
-  backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(18, 18, 22, 0.6) 50%, rgba(8, 8, 10, 0.8) 100%);
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.05) inset,
-    0 20px 40px -12px rgba(0, 0, 0, 0.5);
+    0 1px 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 20px 48px -12px rgba(0, 0, 0, 0.7);
+  contain: paint;
   transition:
     transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
     box-shadow 0.4s ease,
@@ -378,10 +338,10 @@ img, video, iframe {
 }
 
 .card-apple:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.2);
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.1) inset,
-    0 32px 64px -16px rgba(0, 0, 0, 0.55);
+    0 1px 2px 0 rgba(255, 255, 255, 0.3) inset,
+    0 32px 64px -16px rgba(0, 0, 0, 0.75);
 }
 
 .tag-pill {
@@ -390,9 +350,9 @@ img, video, iframe {
   letter-spacing: 0.02em;
   padding: 0.25rem 0.625rem;
   border-radius: 980px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   color: #a1a1a6;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .section-padding {
@@ -406,19 +366,30 @@ img, video, iframe {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(201, 169, 98, 0.3) 50%,
+    rgba(255, 255, 255, 0.05) 80%,
     transparent
   );
 }
 
-/* Noise overlay */
-.noise::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ─── GPU-Accelerated 3D Metallic Rings Animations (Image 1 Torus) ─── */
+@keyframes floatRingSlow {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-20px, -26px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes floatRingReverse {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(22px, -20px, 0) rotate(-3deg);
+  }
 }
 
 /* ─── Mobile Hero Adjustments ─── */
