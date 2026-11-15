@@ -11,11 +11,8 @@ export async function fetchProjects(category = "all") {
 }
 
 export async function sendContact(data) {
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-
-  if (!accessKey || accessKey.includes("PEGA_AQUI")) {
-    throw new Error("KEY_NOT_CONFIGURED");
-  }
+  const accessKey =
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "99df2d06-25e0-4324-92b7-ddcbbdf9f5f9";
 
   const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
@@ -27,8 +24,9 @@ export async function sendContact(data) {
       access_key: accessKey,
       name: data.name,
       email: data.email,
+      replyto: data.email,
       message: data.message,
-      subject: `Nuevo mensaje de ${data.name} desde tu Portfolio`,
+      subject: `Nueva solicitud de contacto de ${data.name} - Portfolio`,
       from_name: "Portfolio Jorge Rodríguez",
     }),
   });
