@@ -28,7 +28,7 @@ export const projectsData = {
       ],
       previewType: "video",
       previewUrl: "/images/hooligains-preview.jpg",
-      videoUrl: null,
+      videoUrl: "/videos/hooligains-gameplay.mp4",
       githubUrl: null,
       demoUrl: null,
       stack: [

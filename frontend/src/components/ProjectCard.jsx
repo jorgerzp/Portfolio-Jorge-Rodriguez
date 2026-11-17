@@ -1,3 +1,4 @@
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ExternalLink,
@@ -8,6 +9,10 @@ import {
   Monitor,
   UserCheck,
   Clock,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
@@ -25,6 +30,33 @@ export default function ProjectCard({ project, index }) {
      (project.previewUrl && (project.previewUrl.endsWith(".mp4") || project.previewUrl.endsWith(".webm"))))
   );
   const videoSrc = project.videoUrl || project.previewUrl;
+
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const videoRef = useRef(null);
+
+  const toggleMute = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
+
+  const togglePlay = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play();
+        setIsPlaying(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+  };
 
   // Clean display URL for browser mockup bar
   const displayUrl = project.demoUrl
@@ -81,47 +113,83 @@ export default function ProjectCard({ project, index }) {
             {/* Clickable Image or Video Showcase */}
             <div className="block relative aspect-[16/10] overflow-hidden bg-black/60 group/link">
               {isVideo ? (
-                <video
-                  src={videoSrc}
-                  poster={project.posterUrl || project.previewUrl}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
-                />
-              ) : (
-                <img
-                  src={project.previewUrl}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-                  loading="lazy"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                <div className="relative w-full h-full group/video">
+                  <video
+                    ref={videoRef}
+                    src={videoSrc}
+                    poster={project.posterUrl || project.previewUrl}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/preview:scale-[1.02]"
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                  />
+                  
+                  {/* Subtle vignette gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
 
-              {/* Hover Overlay with Button */}
-              {project.demoUrl ? (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[3px]"
-                >
-                  <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
-                    <span>Abrir web en vivo</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </span>
-                </a>
-              ) : isComingSoon ? (
-                <div className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-[3px] p-4 text-center">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>Próximo lanzamiento · Vídeo demo en camino</span>
-                  </span>
+                  {/* Top Bar Badges and Controls */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-20 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-black/60 backdrop-blur-md text-amber-300 border border-amber-500/30 shadow-lg pointer-events-auto">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+                      GAMEPLAY DEMO
+                    </span>
+                    <div className="flex items-center gap-1.5 pointer-events-auto">
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label={isPlaying ? "Pausar vídeo" : "Reproducir vídeo"}
+                        className="p-1.5 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md text-white/80 hover:text-white border border-white/10 hover:border-white/30 transition-all shadow-lg"
+                      >
+                        {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 text-amber-400" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        aria-label={isMuted ? "Activar sonido" : "Silenciar"}
+                        className="p-1.5 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md text-white/80 hover:text-white border border-white/10 hover:border-white/30 transition-all shadow-lg"
+                      >
+                        {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-amber-400" />}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              ) : null}
+              ) : (
+                <>
+                  <img
+                    src={project.previewUrl}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+
+                  {/* Hover Overlay with Button */}
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[3px]"
+                    >
+                      <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
+                        <span>Abrir web en vivo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  ) : isComingSoon ? (
+                    <div className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-[3px] p-4 text-center">
+                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>Próximo lanzamiento · Vídeo demo en camino</span>
+                      </span>
+                    </div>
+                  ) : null}
+                </>
+              )}
             </div>
           </div>
 
@@ -131,7 +199,11 @@ export default function ProjectCard({ project, index }) {
               {project.categoryLabel || project.category}
             </span>
             <span className="text-[11px] opacity-75 hidden sm:inline">
-              {isComingSoon ? "Proyecto 3D en desarrollo activo" : "Click en la captura para interactuar"}
+              {isVideo
+                ? "Gameplay grabado en tiempo real en navegador"
+                : isComingSoon
+                ? "Proyecto 3D en desarrollo activo"
+                : "Click en la captura para interactuar"}
             </span>
           </div>
         </div>
@@ -233,7 +305,7 @@ export default function ProjectCard({ project, index }) {
             {isComingSoon && !project.demoUrl && !project.githubUrl ? (
               <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.12)]">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                <span>En desarrollo activo — Próximo lanzamiento con vídeo demo</span>
+                <span>En desarrollo activo — Simulación 3D en navegador</span>
               </div>
             ) : null}
 
