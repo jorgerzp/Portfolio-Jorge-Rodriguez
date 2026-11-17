@@ -1,10 +1,49 @@
 export const projectsData = {
   categories: [
     { id: "all", label: "TODOS" },
+    { id: "3d", label: "3D & GAMEDEV" },
     { id: "fullstack", label: "FULL STACK" },
     { id: "frontend", label: "FRONTEND" }
   ],
   projects: [
+    {
+      id: "hooligains",
+      category: "3d",
+      secondaryCategory: "fullstack",
+      categoryLabel: "3D Web / Open-World Simulator",
+      status: "COMING SOON",
+      isComingSoon: true,
+      title: "HooligAIns — 3D Urban Open-World Simulator",
+      tagline: "Videojuego de simulación urbana y mundo abierto en 3D en tercera persona",
+      role: "Creador & Desarrollador Full-Stack 3D",
+      platform: "Web (Navegador)",
+      description: "Videojuego de simulación urbana y mundo abierto en 3D en tercera persona, ambientado en las calles de Londres y la cultura de gradas. Desarrollado con Three.js, React Three Fiber y físicas WebAssembly (Rapier 3D), incluye exploración libre de distritos urbanos, tabernas con interiores interactivos, estadios monumentales, sistema de animación esquelética avanzada y arquitectura multijugador en tiempo real.",
+      purpose: "Videojuego de simulación urbana y mundo abierto en 3D en tercera persona, ambientado en las calles de Londres y la cultura de gradas. Desarrollado con Three.js, React Three Fiber y físicas WebAssembly (Rapier 3D), incluye exploración libre de distritos urbanos, tabernas con interiores interactivos, estadios monumentales, sistema de animación esquelética avanzada y arquitectura multijugador en tiempo real.",
+      addedFeatures: [
+        "Exploración libre de distritos urbanos londinenses con iluminación volumétrica nocturna y arquitectura modular.",
+        "Físicas dinámicas en tiempo real en WebAssembly con Rapier 3D (character controller y colisiones rígidas tridimensionales).",
+        "Tabernas británicas tradicionales con interiores interactivos y estadios monumentales de fútbol.",
+        "Sistema de animación esquelética avanzada con Blend Trees para transiciones fluidas de movimiento usando Mixamo.",
+        "Arquitectura multijugador y sincronización en tiempo real con Node.js, WebSockets (Socket.IO) y gestión de assets con Git LFS."
+      ],
+      previewType: "video",
+      previewUrl: "/images/hooligains-preview.jpg",
+      videoUrl: null,
+      githubUrl: null,
+      demoUrl: null,
+      stack: [
+        "Three.js",
+        "React Three Fiber",
+        "Rapier 3D (Wasm)",
+        "Mixamo",
+        "Vite",
+        "Zustand",
+        "Node.js",
+        "Socket.IO",
+        "Git LFS"
+      ],
+      tags: ["Three.js", "React Three Fiber", "Rapier 3D", "Socket.IO", "WebAssembly"]
+    },
     {
       id: "quini-perico",
       category: "fullstack",

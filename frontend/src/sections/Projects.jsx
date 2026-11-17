@@ -40,7 +40,9 @@ export default function Projects() {
   const filteredProjects =
     selectedCategory === "all"
       ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      : projects.filter(
+          (p) => p.category === selectedCategory || p.secondaryCategory === selectedCategory
+        );
 
   return (
     <section id="projects" className="snap-section relative z-10 section-padding">

@@ -1,13 +1,36 @@
 import { motion } from "framer-motion";
-import { ExternalLink, CheckCircle2, Target, Sparkles, Layers } from "lucide-react";
+import {
+  ExternalLink,
+  CheckCircle2,
+  Target,
+  Sparkles,
+  Layers,
+  Monitor,
+  UserCheck,
+  Clock,
+} from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
 export default function ProjectCard({ project, index }) {
   const isOdd = index % 2 === 1;
 
+  const isComingSoon = Boolean(
+    project.isComingSoon ||
+    (project.status && project.status.toUpperCase().includes("COMING SOON"))
+  );
+
+  const isVideo = Boolean(
+    project.previewType === "video" &&
+    ((project.videoUrl && project.videoUrl.trim() !== "") ||
+     (project.previewUrl && (project.previewUrl.endsWith(".mp4") || project.previewUrl.endsWith(".webm"))))
+  );
+  const videoSrc = project.videoUrl || project.previewUrl;
+
   // Clean display URL for browser mockup bar
   const displayUrl = project.demoUrl
     ? project.demoUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : isComingSoon
+    ? "hooligains.dev [en desarrollo]"
     : `${project.id}.app`;
 
   return (
@@ -42,37 +65,64 @@ export default function ProjectCard({ project, index }) {
               <div className="text-[11px] text-[#86868b] truncate max-w-[160px] sm:max-w-[220px] font-mono px-3 py-0.5 rounded-full bg-black/60 border border-white/5">
                 {displayUrl}
               </div>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {project.status || "En línea"}
-              </span>
+              {isComingSoon ? (
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  [ COMING SOON ]
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  {project.status || "En línea"}
+                </span>
+              )}
             </div>
 
-            {/* Clickable Image Showcase */}
-            <a
-              href={project.demoUrl || project.githubUrl || "#"}
-              target="_blank"
-              rel="noreferrer"
-              className="block relative aspect-[16/10] overflow-hidden bg-black/60 cursor-pointer group/link"
-              aria-label={`Ver proyecto en vivo ${project.title}`}
-            >
-              <img
-                src={project.previewUrl}
-                alt={project.title}
-                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+            {/* Clickable Image or Video Showcase */}
+            <div className="block relative aspect-[16/10] overflow-hidden bg-black/60 group/link">
+              {isVideo ? (
+                <video
+                  src={videoSrc}
+                  poster={project.posterUrl || project.previewUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
+                />
+              ) : (
+                <img
+                  src={project.previewUrl}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-[1.03]"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                  loading="lazy"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
               {/* Hover Overlay with Button */}
-              <div className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[3px]">
-                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
-                  <span>Abrir web en vivo</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </a>
+              {project.demoUrl ? (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[3px]"
+                >
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
+                    <span>Abrir web en vivo</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+              ) : isComingSoon ? (
+                <div className="absolute inset-0 bg-black/55 opacity-0 group-hover/preview:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-[3px] p-4 text-center">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-black shadow-2xl transform translate-y-2 group-hover/preview:translate-y-0 transition-transform">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>Próximo lanzamiento · Vídeo demo en camino</span>
+                  </span>
+                </div>
+              ) : null}
+            </div>
           </div>
 
           {/* Under-frame Caption */}
@@ -81,7 +131,7 @@ export default function ProjectCard({ project, index }) {
               {project.categoryLabel || project.category}
             </span>
             <span className="text-[11px] opacity-75 hidden sm:inline">
-              Click en la captura para interactuar
+              {isComingSoon ? "Proyecto 3D en desarrollo activo" : "Click en la captura para interactuar"}
             </span>
           </div>
         </div>
@@ -105,6 +155,26 @@ export default function ProjectCard({ project, index }) {
               <p className="text-sm font-medium text-[#c9a962]">
                 {project.tagline}
               </p>
+            )}
+
+            {/* Role & Platform Badges */}
+            {(project.role || project.platform) && (
+              <div className="flex flex-wrap gap-2.5 pt-3">
+                {project.role && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-white/[0.04] text-[#d1d1d6] border border-white/10">
+                    <UserCheck className="w-3.5 h-3.5 text-[#c9a962]" />
+                    <span className="text-[#86868b]">Rol:</span>
+                    <span className="font-medium text-white">{project.role}</span>
+                  </div>
+                )}
+                {project.platform && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-white/[0.04] text-[#d1d1d6] border border-white/10">
+                    <Monitor className="w-3.5 h-3.5 text-[#0a84ff]" />
+                    <span className="text-[#86868b]">Plataforma:</span>
+                    <span className="font-medium text-white">{project.platform}</span>
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
@@ -160,6 +230,13 @@ export default function ProjectCard({ project, index }) {
 
           {/* Actions */}
           <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+            {isComingSoon && !project.demoUrl && !project.githubUrl ? (
+              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.12)]">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span>En desarrollo activo — Próximo lanzamiento con vídeo demo</span>
+              </div>
+            ) : null}
+
             {project.demoUrl && (
               <a
                 href={project.demoUrl}

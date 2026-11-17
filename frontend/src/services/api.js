@@ -6,7 +6,9 @@ export async function fetchProjects(category = "all") {
   }
   return {
     ...projectsData,
-    projects: projectsData.projects.filter((p) => p.category === category),
+    projects: projectsData.projects.filter(
+      (p) => p.category === category || p.secondaryCategory === category
+    ),
   };
 }
 
