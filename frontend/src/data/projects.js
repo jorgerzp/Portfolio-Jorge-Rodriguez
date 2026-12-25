@@ -153,26 +153,29 @@ export const projectsData = {
       tags: ["React", "Node.js", "PostgreSQL", "OpenRouter IA", "Full Stack"]
     },
     {
-      id: "cafeteria",
-      category: "frontend",
-      categoryLabel: "Frontend / UI-UX",
-      status: "En línea",
-      title: "Aroma Café",
-      tagline: "Experiencia web inmersiva y carta digital para cafetería de especialidad",
-      description: "Sitio web de cafetería con diseño elegante, secciones de carta digital, galería visual y contacto con navegación ágil y fluida.",
-      purpose: "Diseñado para brindar presencia digital atractiva a una cafetería de especialidad artesanal. Permite a los clientes consultar cómodamente la carta desde su teléfono en las mesas, conocer los métodos de extracción y orígenes del grano, y acceder a datos de ubicación y horarios.",
+      id: "proyecto-boda",
+      category: "fullstack",
+      categoryLabel: "Full Stack / Invitaciones Digitales",
+      status: "Desplegado en producción",
+      title: "Atelier Nupcial",
+      tagline: "Invitaciones de boda digitales con alma editorial y gestión inteligente",
+      role: "Diseño & Desarrollo Full-Stack",
+      platform: "Web (Responsive)",
+      description: "Plataforma de invitaciones digitales para bodas con una experiencia elegante, confirmaciones de asistencia, menús personalizados y gestión para los invitados.",
+      purpose: "Ofrecer a cada pareja una invitación de boda premium sin descargas ni complicaciones: los invitados pueden acceder desde un enlace, confirmar asistencia por WhatsApp, consultar menús, indicar alergias y organizar sus preferencias desde una interfaz cuidada y accesible.",
       addedFeatures: [
-        "Carta digital categorizada (cafés de especialidad, bebidas frías, brunch y dulces) con diseño visual apetecible.",
-        "Galería de imágenes inmersiva con efectos de iluminación y transiciones elegantes al interactuar.",
-        "Enfoque Mobile-First priorizando la experiencia en dispositivos móviles para clientes presenciales.",
-        "Estructura modular en HTML/CSS/JS nativo para actualizar menús y precios con agilidad."
+        "Diseño editorial premium y completamente responsive, adaptado a móvil y escritorio.",
+        "Confirmación de asistencia automatizada y integración directa con WhatsApp.",
+        "Gestión de menús infantiles, alergias, transporte y preferencias especiales.",
+        "Panel privado para centralizar datos relevantes de los invitados y organizar la celebración.",
+        "Experiencia de usuario cuidada con identidad visual propia, animaciones y navegación fluida."
       ],
       previewType: "image",
-      previewUrl: "/images/cafeteria-preview.png",
-      githubUrl: "https://github.com/Jorgerzp/Cafeteria",
-      demoUrl: "https://jorgerzp.github.io/Cafeteria/",
-      stack: ["HTML5", "CSS3 Animaciones", "JavaScript Vanilla", "Mobile-First Design", "UI/UX", "GitHub Pages"],
-      tags: ["HTML5", "CSS3", "JavaScript", "Mobile First"]
+      previewUrl: "/images/boda-preview.png",
+      githubUrl: null,
+      demoUrl: "https://proyecto-boda-nu.vercel.app/",
+      stack: ["React", "Vite", "JavaScript", "CSS", "WhatsApp", "Vercel"],
+      tags: ["React", "Vite", "Full Stack", "Responsive", "WhatsApp"]
     }
   ]
 };
